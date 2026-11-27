@@ -2,6 +2,7 @@ name: Conventional commit (Reusable)
 
 on:
   workflow_call: {}
+  # This PRs settings for this repo
   pull_request:
     types:
       - opened
