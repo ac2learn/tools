@@ -1,0 +1,17 @@
+name: Conventional commit
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - synchronize
+      - reopened
+
+permissions: {}
+
+jobs:
+  conv-commit:
+    permissions:
+      pull-requests: read
+    uses: ac2learn/tools/.github/workflows/reusable-conv-commit.yml@main

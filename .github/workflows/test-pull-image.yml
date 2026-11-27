@@ -1,0 +1,13 @@
+name: Test Pull Image
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull Image
+        run: |
+          docker pull ac2learn/texlive:latest
