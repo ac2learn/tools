@@ -19,6 +19,4 @@ You can use command `docker pull ghcr.io/ac2learn/texlive:latest` to pull the la
 
 _Note_: If you wish to use the latest version of TeXLive **Official Image**, you can pull it by running `docker pull texlive/texlive:latest`.
 
-## Workflows
-
-Reusable workflows
+## Reusable Workflows
