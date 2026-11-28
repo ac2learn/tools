@@ -10,7 +10,7 @@ This is a repo to hold various container files for images I create.
 ### TeX Live 2026
 
 - Auto update **the 1st day in every month**
-- Based on Debian testing image
+- Based on Debian **testing-slim** image
   - Not Debian latest image (Copy for texlive Official image base debian image)
 - Platform: **amd64**
 - Languages: **Chinese**, **English**
