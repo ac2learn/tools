@@ -72,5 +72,5 @@ jobs:
         with:
           name: my-artifact
           path: ${{ github.workspace }}/*.tar.gz
-          # 将保留天数设置为3天，最多可设置90天
+          # 将保留天数设置为3天, 最多可设置90天
           retention-days: 3

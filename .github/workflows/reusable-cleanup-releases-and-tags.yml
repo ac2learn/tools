@@ -37,7 +37,7 @@ jobs:
             | sort -r \
             > all_release_tags.txt
 
-          # 2) 白名单：永不删除(按需增删)
+          # 2) 白名单: 永不删除(按需增删)
           grep -vE '^(latest|nightly|stable|beta|dev)$' all_release_tags.txt > candidates.txt || true
 
           # 3) 跳过前 KEEP 个, 剩下的就是要删的

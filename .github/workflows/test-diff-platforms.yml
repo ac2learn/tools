@@ -5,12 +5,12 @@ on:
 
 jobs:
   test:
-    # 动态命名任务，方便在 PR 检查面板中区分架构
+    # 动态命名任务, 方便在 PR 检查面板中区分架构
     name: Test (${{ matrix.target }})
     runs-on: ${{ matrix.os }}
 
     strategy:
-      # 建议设为 false，防止一个架构失败导致另一个架构的测试被强制取消
+      # 建议设为 false, 防止一个架构失败导致另一个架构的测试被强制取消
       fail-fast: false
       matrix:
         include:
