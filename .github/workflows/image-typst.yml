@@ -53,7 +53,7 @@ jobs:
       - name: Test
         run: |
           docker load --input ${{ runner.temp }}/typst.tar &&
-          # 只能测试 typst 的可用性
+          # 测试 typst 的可用性
           docker run --rm ${{ env.TEST_TAG }} typst --help
 
       - name: Upload image to artifact
