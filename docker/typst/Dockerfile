@@ -1,3 +1,5 @@
+# typst 0.15.1 (x86_64-linux)
+
 FROM debian:testing-slim
 LABEL maintainer="Aaron Chan <zwchen037@gmail.com>"
 

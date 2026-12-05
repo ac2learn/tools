@@ -14,6 +14,8 @@ on:
         required: true
         default: false
   schedule:
+    # 每周三的0:37执行 (北京时间+8)
+    - cron: "37 0 * * 3"
     # 每月4号的0:37执行 (北京时间+8)
     - cron: "37 0 4 * *"
   push:
@@ -68,8 +70,7 @@ jobs:
     needs: build-and-test
     if: |
       needs.build-and-test.result == 'success' && (
-      github.event_name == 'push' ||
-      github.event_name == 'schedule' ||
+      github.event.schedule == '37 0 4 * *' ||
       (github.event_name == 'workflow_dispatch' && inputs.gh_container_registry)
       )
     name: Push Image to GitHub Container Registry
@@ -98,8 +99,7 @@ jobs:
     needs: build-and-test
     if: |
       needs.build-and-test.result == 'success' && (
-      github.event_name == 'push' ||
-      github.event_name == 'schedule' ||
+      github.event.schedule == '37 0 4 * *' ||
       (github.event_name == 'workflow_dispatch' && inputs.dockerhub)
       )
     name: Push Image to Docker Hub
