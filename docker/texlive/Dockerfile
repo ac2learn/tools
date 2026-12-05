@@ -43,5 +43,5 @@ RUN tlmgr update --self --all \
   && luaotfload-tool --update \
   && cp "$(find /usr/local/texlive -name texlive-fontconfig.conf)" /etc/fonts/conf.d/09-texlive-fonts.conf \
   && fc-cache -fsv \
-  && tex -v && latex -v && bibtex -v && xetex -v && pdftex -v && luatex -v && latexmk -v \
+  && tex -v && latex -v && bibtex -v && xelatex -v && pdflatex -v && lualatex -v && latexmk -v \
   && tlmgr --version && texconfig --version

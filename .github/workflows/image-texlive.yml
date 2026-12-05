@@ -55,7 +55,7 @@ jobs:
         run: |
           docker load --input ${{ runner.temp }}/texlive.tar &&
           # 只能测试texlive的可用性, 无法测试latex的实现效果
-          docker run --rm ${{ env.TEST_TAG }} pdflatex --version
+          docker run --rm ${{ env.TEST_TAG }} sh -c "tex -v && bibtex -v && pdflatex -v && xelatex -v && lualatex -v && latexmk -v && tlmgr --version"
 
       - name: Upload image to artifact
         uses: actions/upload-artifact@v7
