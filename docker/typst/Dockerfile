@@ -7,7 +7,7 @@ ENV LANG=C.UTF-8 \
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
   curl fontconfig xz-utils make python3 \
-  fonts-noto fonts-noto-cjk fonts-texgyre
+  fonts-noto fonts-noto-cjk fonts-texgyre \
   && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # 安装CA证书, 并进行更新
