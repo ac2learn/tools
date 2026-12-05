@@ -1,0 +1,123 @@
+name: Typst Image
+
+on:
+  workflow_dispatch:
+    inputs:
+      gh_container_registry:
+        description: "Push to GitHub Container Registry?"
+        type: boolean
+        required: true
+        default: true
+      dockerhub:
+        description: "Push to Docker Hub?"
+        type: boolean
+        required: true
+        default: false
+  schedule:
+    # 每周三的0:37执行 (北京时间+8)
+    - cron: "37 0 * * 3"
+  push:
+    branches: [main]
+    paths:
+      - "docker/typst/Dockerfile"
+
+permissions:
+  packages: write
+
+env:
+  TEST_TAG: typst:test
+  LATEST_TAG: typst:latest
+  DOCKERHUB_USERNAME: ac0135
+
+jobs:
+  build-and-test:
+    name: Build and Test Image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build and export to Docker
+        uses: docker/build-push-action@v7
+        with:
+          context: ./docker/typst
+          file: ./docker/typst/Dockerfile
+          outputs: type=docker,dest=${{ runner.temp }}/typst.tar
+          tags: ${{ env.TEST_TAG }}
+
+      - name: Test
+        run: |
+          docker load --input ${{ runner.temp }}/typst.tar &&
+          # 只能测试 typst 的可用性
+          docker run --rm ${{ env.TEST_TAG }} typst --help
+
+      - name: Upload image to artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: typst-image
+          path: ${{ runner.temp }}/typst.tar
+          retention-days: 3
+
+  push-ghcr:
+    needs: build-and-test
+    if: |
+      needs.build-and-test.result == 'success' && (
+      github.event_name == 'push' ||
+      github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && inputs.gh_container_registry)
+      )
+    name: Push Image to GitHub Container Registry
+    runs-on: ubuntu-latest
+    steps:
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download image artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: typst-image
+          path: ${{ runner.temp }}
+
+      - name: Load and push
+        run: |
+          docker load --input ${{ runner.temp }}/typst.tar
+          docker tag ${{ env.TEST_TAG }} ghcr.io/${{ github.repository_owner }}/${{ env.LATEST_TAG }}
+          docker push ghcr.io/${{ github.repository_owner }}/${{ env.LATEST_TAG }}
+
+  push-dockerhub:
+    needs: build-and-test
+    if: |
+      needs.build-and-test.result == 'success' && (
+      github.event_name == 'push' ||
+      github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && inputs.dockerhub)
+      )
+    name: Push Image to Docker Hub
+    runs-on: ubuntu-latest
+    steps:
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ env.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Download image artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: typst-image
+          path: ${{ runner.temp }}
+
+      - name: Load and push
+        run: |
+          docker load --input ${{ runner.temp }}/typst.tar
+          docker tag ${{ env.TEST_TAG }} ${{ env.DOCKERHUB_USERNAME }}/${{ env.LATEST_TAG }}
+          docker push ${{ env.DOCKERHUB_USERNAME }}/${{ env.LATEST_TAG }}
