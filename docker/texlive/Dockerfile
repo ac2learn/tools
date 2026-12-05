@@ -33,6 +33,10 @@ RUN wget -q ${TL_URL}/systems/texlive/tlnet/install-tl-unx.tar.gz \
 # Add path to environment
 ENV PATH="/usr/local/texlive/${TL_VERSION}/bin/${ARCH_OS}:$PATH"
 
+RUN echo "Check version" \
+  make --version \
+  python3 --version
+
 # Updated TeXLive package manage and Install fonts package
 RUN tlmgr update --self --all \
   && tlmgr install tex-gyre droid cm-unicode roboto junicode lm qualitype arphic-ttf fandol-braille libertine \

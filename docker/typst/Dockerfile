@@ -24,4 +24,7 @@ RUN curl -fsSL "https://github.com/typst/typst/releases/download/v${TYPST_VERSIO
   && chmod +x /usr/local/bin/typst
 
 # Check version
-RUN typst --version
+RUN echo "Check Version" \
+  make --version \
+  python3 --version \
+  typst --version
