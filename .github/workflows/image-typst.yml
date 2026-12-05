@@ -14,8 +14,8 @@ on:
         required: true
         default: false
   schedule:
-    # 每周三的0:37执行 (北京时间+8)
-    - cron: "37 0 * * 3"
+    # 每月4号的0:37执行 (北京时间+8)
+    - cron: "37 0 4 * *"
   push:
     branches: [main]
     paths:

@@ -8,8 +8,8 @@ on:
         required: false
         default: "3"
   schedule:
-    # 每月2号的0:13执行 (北京时间+8)
-    - cron: "13 0 2 * *"
+    # 每月12号的0:13执行 (北京时间+8)
+    - cron: "13 0 12 * *"
 
 permissions:
   packages: write
