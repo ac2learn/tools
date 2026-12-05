@@ -5,12 +5,14 @@ ENV LANG=C.UTF-8 \
   LC_ALL=C.UTF-8 \
   DEBIAN_FRONTEND=noninteractive
 
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
   wget perl fontconfig xz-utils make python3 \
   && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # 安装CA证书, 并进行更新
-RUN apt-get update && apt-get install -y ca-certificates && update-ca-certificates
+RUN apt-get update && apt-get install -y --no-install-recommends \
+  ca-certificates \
+  && update-ca-certificates
 
 WORKDIR /tex
 COPY texlive.profile .
