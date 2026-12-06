@@ -1,5 +1,3 @@
-# texlive 2026 (x86_64-linux)
-
 FROM ghcr.io/ac2learn/texlive:latest
 LABEL maintainer="Aaron Chan <zwchen037@gmail.com>"
 
