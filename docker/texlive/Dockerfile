@@ -8,7 +8,7 @@ ENV LANG=C.UTF-8 \
   DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-  wget perl fontconfig xz-utils make python3 \
+  wget fontconfig xz-utils make python3 \
   && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # 安装CA证书, 并进行更新
