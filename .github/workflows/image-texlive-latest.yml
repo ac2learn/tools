@@ -3,8 +3,8 @@ name: TeXLive Image (latest)
 on:
   workflow_dispatch:
   schedule:
-    # 每周三的0:37执行 (北京时间+8)
-    - cron: "37 0 * * 3"
+    # 每周六的0:37执行 (北京时间+8)
+    - cron: "37 0 * * 6"
   push:
     branches: [main]
     paths:
