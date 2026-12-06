@@ -9,7 +9,7 @@ This is a repo to hold various container files for images I create.
 
 - Automatically updates on **the 4th of each month**
 - Based on Debian **testing-slim** image
-  - Not Debian latest image (Copy for texlive Official image base debian image)
+  - Not Debian latest image (Copy for TeXLive Official image base debian image)
 - Platform: **amd64**
 - Languages: **Chinese**, **English**
 - Only support **LaTeX**, not ConTeXt

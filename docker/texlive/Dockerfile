@@ -20,7 +20,7 @@ WORKDIR /tex
 COPY texlive.profile .
 
 ARG TL_VERSION=2026 ARCH_OS=x86_64-linux
-# Office source repo url: http://ctan.net
+# Official source repo url: http://ctan.net
 # Auto Mirror: http://mirror.ctan.org
 # ========== Other mirror ==========
 # Aliyun texlive mirror: https://mirrors.aliyun.com/CTAN
